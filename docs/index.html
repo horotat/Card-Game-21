@@ -7,7 +7,7 @@
 <meta name="description" content="A card game in which Swedish middle school students learned English words with a Furhat robot, alone or in pairs. Try a round, and see what the study found.">
 <meta property="og:title" content="I Learn Better Alone!">
 <meta property="og:description" content="A card game in which students learned English words with a social robot, alone or in pairs. HRI 2023.">
-<meta property="og:image" content="https://ali.mk/Card-Game-21/img/share.jpg">
+<meta property="og:image" content="https://dev.ali.mk/Card-Game-21/img/share.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='3' fill='%2322304f'/><text x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffb057' font-family='sans-serif'>?</text></svg>">
 <style>
 @font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -109,6 +109,11 @@ footer{padding-block:2rem;color:var(--muted);font-size:1rem}
 footer p{max-width:75ch}footer p+p{margin-top:.6rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+@font-face{font-family:"Ali wordmark";src:url(fonts/ali-mk-wordmark.woff2) format("woff2");font-display:swap}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center}
+footer .wrap>div{flex:1 1 24rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;color:#1c1712;text-decoration:none;font:400 1.75rem/1 "Ali wordmark",Georgia,serif;letter-spacing:.01em}
+.brand svg{overflow:visible;flex:none}
 @media (max-width:56rem){
  .hero .wrap,.design,.found,.use .wrap{grid-template-columns:1fr}
  .hero-text{padding-bottom:0}.pair{max-width:24rem;margin-inline:auto}
@@ -265,8 +270,11 @@ footer p{max-width:75ch}footer p+p{margin-top:.6rem}
 </main>
 
 <footer><div class="wrap">
+ <a class="brand" href="https://ali.mk/research/"><svg viewBox="70 75 260 260" width="30" height="30" fill="none" stroke-width="24" stroke-linecap="round" aria-hidden="true"><path stroke="#2447c5" d="M85,320 L85,205 A115,115 0 0 1 315,205 L315,320"/><path stroke="#166e5a" d="M128,320 L128,205 A72,72 0 0 1 272,205 L272,320"/><path stroke="#b6401d" d="M171,320 L171,205 A29,29 0 0 1 229,205 L229,320"/></svg><span>ali.mk</span></a>
+ <div>
  <p>By <a href="https://ali.mk">Alireza M. Kamelabad</a> and Gabriel Skantze, Division of Speech, Music and Hearing, KTH Royal Institute of Technology.</p>
  <p>This project received funding from the European Union's Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement <a href="https://doi.org/10.3030/857897">No. 857897</a>.</p>
+</div>
 </div></footer>
 
 <script>
