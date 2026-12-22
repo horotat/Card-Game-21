@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Learn Better Alone! Word learning with a child and an adult robot</title>
+<meta name="description" content="A card game in which Swedish middle school students learned English words with a Furhat robot, alone or in pairs. Try a round, and see what the study found.">
+<meta property="og:title" content="I Learn Better Alone!">
+<meta property="og:description" content="A card game in which students learned English words with a social robot, alone or in pairs. HRI 2023.">
+<meta property="og:image" content="https://ali.mk/Card-Game-21/img/share.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='3' fill='%2322304f'/><text x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffb057' font-family='sans-serif'>?</text></svg>">
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--cap:#22304f;--cap-soft:#33456e;--table:#eaeff6;--paper:#fff;--ink:#1d2841;--muted:#53607c;--child:#ffb057;--adult:#a9d8f5;--right:#4d8a17;--wrong:#c92a31;--wrap:68rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.125rem/1.6 Gabarito,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+h1{font-size:clamp(2.7rem,7vw,5rem);line-height:.98;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.3;font-weight:650}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+:focus-visible{outline:3px solid var(--child);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+.lede{max-width:34ch;font-size:1.3rem;line-height:1.45}
+.prose{max-width:62ch}
+.prose p+p{margin-top:1rem}
+
+.hero{background:var(--cap);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:end;padding-top:clamp(2.5rem,6vw,5rem)}
+.hero-text{padding-bottom:clamp(2.5rem,6vw,5rem);display:grid;gap:1.6rem}
+.hero .lede{color:#dbe4f5}
+.links{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;font-weight:600}
+.pair{display:flex;align-items:flex-end;justify-content:center;margin-bottom:-1.2rem}
+.pair img{width:58%;height:auto;display:block}
+.pair img:first-child{margin-right:-9%;z-index:1;width:52%}
+
+.play{background:var(--table);padding-block:clamp(2.5rem,6vw,4.5rem)}
+.play-head{display:grid;gap:.6rem;margin-bottom:1.8rem}
+.board{display:grid;grid-template-columns:12.5rem 1fr;gap:1.5rem 2rem;align-items:start}
+.bot{text-align:center}
+.bot img{width:9.5rem;height:auto;display:block;margin:0 auto .8rem}
+.pick{border:0;padding:0;margin:0;display:flex;justify-content:center;gap:.4rem}
+.pick legend{font-size:1rem;color:var(--muted);padding:0;margin:0 auto .4rem}
+.pick label{cursor:pointer}
+.pick span{display:block;padding:.3rem .8rem;border:2px solid var(--cap);border-radius:99px;font-weight:600;font-size:1rem;line-height:1.4}
+.pick input{position:absolute;opacity:0}
+.pick input:checked+span{background:var(--cap);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--child);outline-offset:2px}
+.says{background:#fff;border-radius:1.1rem 1.1rem 1.1rem .2rem;padding:1rem 1.25rem;min-height:5.4rem;display:flex;align-items:center;font-size:1.2rem;line-height:1.4;margin-bottom:1.3rem}
+.scale{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.5rem}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}
+.card{background:#fff;border-radius:.6rem;padding:.5rem .5rem .6rem;text-align:center;box-shadow:0 2px 0 #c7d1e2;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative}
+.card.drag{cursor:grabbing;z-index:5;box-shadow:0 14px 24px #22304f40}
+.face{aspect-ratio:3/4;border-radius:.35rem;background:var(--cap);color:var(--child);display:grid;place-items:center;font-size:clamp(2rem,5vw,3.6rem);font-weight:700;overflow:hidden;pointer-events:none}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.word{display:block;width:100%;font:600 clamp(.95rem,1.7vw,1.12rem)/1.3 Gabarito,sans-serif;color:var(--ink);background:none;border:0;padding:.55rem 0 .35rem;cursor:pointer;text-decoration:underline;text-decoration-color:#9fb0cd;text-underline-offset:.2em}
+.move{display:flex;justify-content:center;gap:.35rem}
+.move button{width:2.5rem;height:2.25rem;border:0;border-radius:.4rem;background:var(--table);color:var(--ink);font:600 1.1rem/1 Gabarito,sans-serif;cursor:pointer}
+.move button:hover{background:#d5dfee}
+.move button:disabled{opacity:.35;cursor:default}
+.mark{display:none;font-weight:650;font-size:1rem;padding-top:.1rem}
+.done .move{display:none}.done .card{cursor:default}
+.done .mark{display:block}
+.ok .mark{color:var(--right)}.no .mark{color:var(--wrong)}
+.done .ok{box-shadow:0 0 0 4px var(--right)}.done .no{box-shadow:0 0 0 4px var(--wrong)}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.btn{font:650 1.1rem/1.2 Gabarito,sans-serif;padding:.75rem 1.25rem;border-radius:.6rem;border:2px solid var(--cap);background:transparent;color:var(--cap);cursor:pointer}
+.btn.main{background:var(--child);border-color:var(--child);color:#2a1b05}
+.btn:hover{filter:brightness(.95)}
+.note{color:var(--muted);font-size:1rem;margin-top:1.1rem;max-width:66ch}
+
+.sec{padding-block:clamp(3rem,7vw,5.5rem)}
+.design{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem 4rem;align-items:center}
+.design h2{margin-bottom:1rem}
+.grid4{display:grid;grid-template-columns:auto 1fr 1fr;gap:.6rem}
+.grid4 .rowh,.grid4 .colh{font-weight:650;display:flex;align-items:center}
+.grid4 .colh{flex-direction:column;justify-content:flex-end;gap:.3rem;text-align:center}
+.grid4 .colh img{height:7rem;width:auto}
+.cell{border-radius:.7rem;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.cell.c{background:#ffe3c2}.cell.a{background:#d9eefb}
+.cell svg{height:3.4rem;width:auto;fill:var(--cap)}
+
+.round{background:var(--cap);color:#fff}
+.round h2{margin-bottom:2rem}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr 3fr 1fr;gap:.5rem}
+.steps li{display:grid;grid-template-rows:auto 1fr;gap:.9rem}
+.bar{height:3.2rem;background:var(--cap-soft);border-radius:.4rem;display:flex;align-items:center;padding-inline:.9rem;font-weight:650;white-space:nowrap}
+.steps .long .bar{background:var(--child);color:#2a1b05}
+.steps p{color:#dbe4f5;max-width:44ch;font-size:1.05rem;line-height:1.5}
+.round .after{margin-top:2rem;color:#dbe4f5;max-width:66ch}
+
+.found{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem 4rem}
+.found h2{margin-bottom:1.4rem}
+.chart{display:grid;gap:1.6rem}
+.chart h3{margin-bottom:.5rem}
+.b{display:grid;grid-template-columns:4.6rem 1fr;align-items:center;gap:.8rem;margin-top:.4rem}
+.b>div{background:var(--table);border-radius:.35rem}
+.b i{height:2.4rem;border-radius:.35rem;font-style:normal;font-weight:650;color:#fff;background:var(--cap);padding-inline:.7rem;display:flex;align-items:center;justify-content:flex-end}
+.b.pairs i{background:var(--child);color:#2a1b05}
+.finds{display:grid;gap:1.5rem;align-content:start}
+.finds p{max-width:46ch}
+.use{background:var(--table)}
+.use .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 4rem}
+.use h2{margin-bottom:1rem}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+pre{background:#fff;border-radius:.6rem;padding:1rem 1.1rem;margin:1rem 0 .8rem;font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding-block:2rem;color:var(--muted);font-size:1rem}
+footer p{max-width:75ch}footer p+p{margin-top:.6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:56rem){
+ .hero .wrap,.design,.found,.use .wrap{grid-template-columns:1fr}
+ .hero-text{padding-bottom:0}.pair{max-width:24rem;margin-inline:auto}
+ .board{grid-template-columns:1fr}
+ .bot{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:center;text-align:left}
+ .bot img{width:5.5rem;margin:0}.pick{justify-content:flex-start}.pick legend{margin:0 0 .4rem}
+ .steps{grid-template-columns:1fr;gap:1.4rem}.steps li{grid-template-rows:auto}.steps .bar{width:45%}.steps .long .bar{width:100%}
+}
+@media (max-width:40rem){
+ .scale{display:block}.scale span{display:block}.scale .hi{display:none}
+ .cards{grid-template-columns:1fr;gap:.55rem}
+ .card{touch-action:pan-y;display:grid;grid-template-columns:3.4rem 1fr auto;gap:.8rem;align-items:center;text-align:left;padding:.45rem .7rem .45rem .45rem}
+ .face{font-size:1.7rem}.word{text-align:left;padding:.5rem 0;font-size:1.15rem}
+ .move button{height:2.75rem;width:2.75rem}
+ .move button span{display:inline-block;transform:rotate(90deg)}
+ .hi-m{display:block!important;font-weight:600;margin-top:.5rem}
+}
+.hi-m{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="hero-text">
+   <h1>I Learn Better Alone!</h1>
+   <p class="lede">Swedish students sorted word cards with a robot that looked like a child or an adult. Those who played alone learned more words than those who played in pairs.</p>
+   <nav class="links" aria-label="Study materials">
+    <a href="https://doi.org/10.1145/3568162.3577004">Read the paper</a>
+    <a href="https://github.com/horotat/Card-Game-21">Get the code</a>
+    <a href="https://osf.io/qusd9/">See the data</a>
+   </nav>
+  </div>
+  <div class="pair"><img src="img/robot-child.webp" width="266" height="452" alt="The Furhat robot as a child, with freckles and a blue baseball cap"><img src="img/robot-adult.webp" width="246" height="467" alt="The Furhat robot as an adult, with a pale face and a grey fedora"></div>
+ </div>
+</header>
+
+<main>
+<section class="play" id="play">
+ <div class="wrap">
+  <div class="play-head">
+   <h2>Play a round</h2>
+   <p class="prose">The sun is about to become dangerous, and you need a place to hide. Put the five places in order, from the most dangerous to the safest. Select a word to hear what it means.</p>
+  </div>
+  <div class="board">
+   <div class="bot">
+    <img id="bot" src="img/robot-child.webp" width="266" height="452" alt="">
+    <fieldset class="pick"><legend>Your teammate</legend>
+     <label><input type="radio" name="who" value="child" checked><span>Child</span></label>
+     <label><input type="radio" name="who" value="adult"><span>Adult</span></label>
+    </fieldset>
+   </div>
+   <div>
+    <p class="says" id="says" role="status">Let's see the cards. Where do you want to start?</p>
+    <div class="scale"><span>Most dangerous</span><span class="hi">Safest</span></div>
+    <ol class="cards" id="cards"></ol>
+    <span class="hi-m">Safest</span>
+    <div class="acts">
+     <button class="btn main" id="check">Check our order</button>
+     <button class="btn" id="ask">Ask the robot</button>
+     <button class="btn" id="again" hidden>Play again</button>
+    </div>
+    <p class="note">This is a small copy of one deck. The robot's definitions and arguments come from the original program. As in the study, it has its own opinion and can be wrong. In the real game you talked to it.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap design">
+  <div class="prose">
+   <h2>Four ways to play</h2>
+   <p>We wanted to know two things: does it matter whether the robot seems to be a child or an adult, and whether you play with it alone or with a classmate?</p>
+   <p>Each of the 69 students played in one of four settings. The robot used the same dialogue in all of them. Only its face, voice and hat changed.</p>
+   <p>The robot ran on its own in a study room at the students' school.</p>
+  </div>
+  <div class="grid4">
+   <span></span>
+   <div class="colh"><img src="img/robot-child.webp" alt="" width="266" height="452">Child robot</div>
+   <div class="colh"><img src="img/robot-adult.webp" alt="" width="246" height="467">Adult robot</div>
+   <div class="rowh">Alone</div>
+   <div class="cell c"><svg viewBox="0 0 24 34" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M0 34c0-10 5-16 12-16s12 6 12 16z"/></svg>13 students</div>
+   <div class="cell a"><svg viewBox="0 0 24 34" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M0 34c0-10 5-16 12-16s12 6 12 16z"/></svg>12 students</div>
+   <div class="rowh">In pairs</div>
+   <div class="cell c"><svg viewBox="0 0 52 34" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M0 34c0-10 5-16 12-16s12 6 12 16z"/><circle cx="40" cy="8" r="7"/><path d="M28 34c0-10 5-16 12-16s12 6 12 16z"/></svg>20 students</div>
+   <div class="cell a"><svg viewBox="0 0 52 34" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M0 34c0-10 5-16 12-16s12 6 12 16z"/><circle cx="40" cy="8" r="7"/><path d="M28 34c0-10 5-16 12-16s12 6 12 16z"/></svg>24 students</div>
+  </div>
+ </div>
+</section>
+
+<section class="round sec">
+ <div class="wrap">
+  <h2>One round of the game</h2>
+  <ol class="steps">
+   <li><div class="bar">Story</div><p>The students read the next part of the story aloud.</p></li>
+   <li><div class="bar">Cards</div><p>Five words appear without pictures. The robot reads them aloud.</p></li>
+   <li class="long"><div class="bar">Discuss and sort for 3 minutes</div><p>Everyone talks about the order. Students move the cards and can ask the robot for a meaning, an example or its opinion. The robot also asks questions of its own.</p></li>
+   <li><div class="bar">Answer</div><p>The pictures and the reference order appear, with a team score.</p></li>
+  </ol>
+  <p class="after">Each student played two stories, School Trip and Alien Attack, with three decks each. The same words came back in both stories. Flowcharts of the full program are in the <a href="https://github.com/horotat/Card-Game-21#how-the-interaction-works">project's README</a>.</p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap found">
+  <div>
+   <h2>Playing alone taught more words</h2>
+   <div class="chart">
+    <div><h3>Right after the game</h3>
+     <div class="b"><span>Alone</span><div><i style="width:40%">3.60</i></div></div>
+     <div class="b pairs"><span>In pairs</span><div><i style="width:28.3%">2.55</i></div></div></div>
+    <div><h3>About a week later</h3>
+     <div class="b"><span>Alone</span><div><i style="width:38.7%">3.48</i></div></div>
+     <div class="b pairs"><span>In pairs</span><div><i style="width:22.8%">2.05</i></div></div></div>
+   </div>
+   <p class="note">Average number of new words students could produce in a fill-in-the-gap test, out of 9 hard words. The pale bars show all 9.</p>
+  </div>
+  <div class="finds">
+   <div><h3>No clear difference in recognising words</h3><p>When students only had to match words with pictures, playing alone or in pairs made no significant difference.</p></div>
+   <div><h3>No clear effect of the robot's age on learning</h3><p>We found no significant effect of the child or adult robot on word learning, or on how much students spoke.</p></div>
+   <div><h3>It did change how they saw the robot</h3><p>Only the adult robot was described as a teacher. The child robot was most often described as a classmate.</p></div>
+   <div><h3>No clear link between speaking and learning</h3><p>There was no significant link between speaking time and the number of words learned.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="use sec">
+ <div class="wrap">
+  <div>
+   <h2>Use the materials</h2>
+   <ul class="res">
+    <li><a href="https://doi.org/10.1145/3568162.3577004">Paper in the ACM Digital Library</a></li>
+    <li><a href="https://github.com/horotat/Card-Game-21">Robot program and touchscreen game</a></li>
+    <li><a href="https://github.com/horotat/Card-Game-21/tree/main/Experiment%20Materials">Stories and word tests</a></li>
+    <li><a href="https://osf.io/qusd9/">Project on OSF</a></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Cite the paper</h2>
+   <p>Alireza M. Kamelabad and Gabriel Skantze. 2023. I Learn Better Alone! Collaborative and Individual Word Learning With a Child and Adult Robot. In <cite>Proceedings of the 2023 ACM/IEEE International Conference on Human-Robot Interaction (HRI ’23)</cite>, 368–377.</p>
+   <pre id="bib">@inproceedings{kamelabad2023,
+  title     = {I Learn Better Alone! Collaborative and Individual Word Learning With a Child and Adult Robot},
+  author    = {Kamelabad, Alireza M. and Skantze, Gabriel},
+  booktitle = {Proceedings of the 2023 ACM/IEEE International Conference on Human-Robot Interaction},
+  year      = {2023},
+  pages     = {368--377},
+  publisher = {ACM},
+  doi       = {10.1145/3568162.3577004}
+}</pre>
+   <button class="btn" id="copy">Copy BibTeX</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p>By <a href="https://ali.mk">Alireza M. Kamelabad</a> and Gabriel Skantze, Division of Speech, Music and Hearing, KTH Royal Institute of Technology.</p>
+ <p>This project received funding from the European Union's Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie grant agreement <a href="https://doi.org/10.3030/857897">No. 857897</a>.</p>
+</div></footer>
+
+<script>
+const DECK=[
+ {w:'Hummock',v:1,img:'hummock',def:'A hummock is a short hill.',lo:'A hummock is completely open and we will be burnt under the sun.',hi:'On a hummock we could freely run around.'},
+ {w:'Forest',v:2,img:'forest',def:'A forest is land covered with trees and shrubs.',lo:'In the forest there are lots of places where the sun can reach us.',hi:'We might be able to hide below a tree.'},
+ {w:'Escarpment',v:3,img:'escarpment',def:'An escarpment is a tall natural wall. Like a mountain, but going up suddenly and sharply.',lo:'Based on the escarpment\'s direction, we might not be in the shadow.',hi:'Escarpments can make very big shadows.'},
+ {w:'Tent',v:4,img:'tent',def:'A tent is a portable shelter, usually of canvas stretched over supporting poles.',lo:'A tent is very small and it might become too hot inside.',hi:'You can quickly take the tent wherever you want.'},
+ {w:'Fuselage',v:5,img:'fuselage',def:'The fuselage is the main part of an airplane, where you sit as a passenger.',lo:'The fuselage is small and we might not all fit in there.',hi:'The fuselage has lots of protective layers.'}];
+const $=id=>document.getElementById(id),list=$('cards');
+let order=[],belief={},done=false,lastPair='';
+const say=t=>$('says').textContent=t,name=c=>c.w.toLowerCase();
+function deal(){
+ done=false;list.classList.remove('done');
+ do{order=[...DECK].sort(()=>Math.random()-.5)}while(score()>1);
+ // Like the original: the robot's belief is the reference value plus random noise.
+ const sd=Math.SQRT2;DECK.forEach(c=>belief[c.w]=c.v+(2*Math.random()-1)*sd);
+ $('check').hidden=$('ask').hidden=false;$('again').hidden=true;render();
+}
+const score=()=>order.filter((c,i)=>c.v===i+1).length;
+const agree=()=>{let n=0;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)n+=belief[order[i].w]<belief[order[j].w];return n};
+function render(focus){
+ list.replaceChildren(...order.map((c,i)=>{
+  const li=document.createElement('li');li.className='card'+(done?(c.v===i+1?' ok':' no'):'');li.dataset.i=i;
+  li.innerHTML=`<div class="face">${done?`<img src="img/${c.img}.webp" alt="" width="360" height="480">`:'?'}</div>
+  <button class="word" type="button">${c.w}</button>
+  <div class="move"><button type="button" data-d="-1" aria-label="Move ${name(c)} towards most dangerous" ${i?'':'disabled'}><span>←</span></button><button type="button" data-d="1" aria-label="Move ${name(c)} towards safest" ${i<4?'':'disabled'}><span>→</span></button></div>
+  <span class="mark">${c.v===i+1?'Right place':'Belongs '+['first','second','third','fourth','fifth'][c.v-1]}</span>`;
+  return li}));
+ if(focus){const b=[...list.querySelectorAll('.card')][focus.i].querySelectorAll('.move button');(b[focus.b].disabled?b[1-focus.b]:b[focus.b]).focus()}
+}
+function move(from,to,focus){
+ if(from===to||to<0||to>4)return render();
+ const before=agree();order.splice(to,0,order.splice(from,1)[0]);render(focus);
+ const d=agree()-before;say(d>0?'I think that is better.':d<0?'Hmm, I think it was better before.':'I am not sure that changes much.');
+}
+list.addEventListener('click',e=>{
+ const li=e.target.closest('.card');if(!li)return;const i=+li.dataset.i,m=e.target.closest('[data-d]');
+ if(m){const d=+m.dataset.d;move(i,i+d,{i:i+d,b:d>0?1:0})}else if(e.target.closest('.word'))say(order[i].def)});
+let drag=null;
+list.addEventListener('pointerdown',e=>{const li=e.target.closest('.card');if(done||!li||e.target.closest('button')||e.button)return;
+ drag={li,x:e.clientX,y:e.clientY,rects:[...list.children].map(n=>n.getBoundingClientRect())};li.setPointerCapture(e.pointerId);li.classList.add('drag')});
+list.addEventListener('pointermove',e=>{if(drag)drag.li.style.transform=`translate(${e.clientX-drag.x}px,${e.clientY-drag.y}px)`});
+const drop=e=>{if(!drag)return;const {rects,li}=drag;drag=null;let best=0,bd=1e9;
+ rects.forEach((r,i)=>{const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=i}});
+ e.type==='pointerup'?move(+li.dataset.i,best):render()};
+list.addEventListener('pointerup',drop);list.addEventListener('pointercancel',drop);
+$('ask').onclick=()=>{
+ let a,b,k;do{[a,b]=[...DECK].sort(()=>Math.random()-.5);k=[a.w,b.w].sort().join()}while(k===lastPair);lastPair=k;
+ if(belief[a.w]<belief[b.w])[a,b]=[b,a];
+ const gap=belief[a.w]-belief[b.w];
+ say(gap<.6?`I don't know whether the ${name(a)} is safer than the ${name(b)}. What do you think?`:`${a.hi} So I ${gap>2?'am pretty sure':'think'} the ${name(a)} is safer than the ${name(b)}.`)};
+$('check').onclick=()=>{done=true;render();list.classList.add('done');const s=score();
+ say(s===5?'We got all five in the right place!':s?`We got ${s} out of 5 in the right place.`:'We got none in the right place this time.');
+ $('check').hidden=$('ask').hidden=true;$('again').hidden=false;$('again').focus()};
+$('again').onclick=()=>{deal();say('Let\'s see the cards. Where do you want to start?');$('check').focus()};
+document.querySelectorAll('[name=who]').forEach(r=>r.onchange=()=>$('bot').src=`img/robot-${r.value}.webp`);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bib').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('bib'));$('copy').textContent='Selected, now copy it'}setTimeout(()=>$('copy').textContent='Copy BibTeX',2500)};
+deal();
+</script>
+</body>
+</html>
