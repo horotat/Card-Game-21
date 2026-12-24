@@ -114,6 +114,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center}
 footer .wrap>div{flex:1 1 24rem}
 .brand{display:inline-flex;align-items:center;gap:.65rem;color:#1c1712;text-decoration:none;font:400 1.75rem/1 "Ali wordmark",Georgia,serif;letter-spacing:.01em}
 .brand svg{overflow:visible;flex:none}
+.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+.links a,.res li{display:flex;align-items:center;gap:.5rem}
+.res .ic{color:var(--cap-soft)}
+.btn{display:inline-flex;align-items:center;gap:.55rem}.btn[hidden]{display:none}
+.steps .bar{gap:.6rem}
+.finds>div{display:grid;grid-template-columns:auto 1fr;gap:1rem}
+.finds>div>.ic{width:2.6rem;height:2.6rem;padding:.6rem;border-radius:.7rem;background:var(--table);color:var(--cap)}
+.fix{display:grid;grid-template-columns:auto 1fr;gap:.9rem;margin-top:1.6rem;padding:1.1rem 1.25rem;border-radius:.7rem;background:#ffe3c2;font-size:1rem;line-height:1.5;max-width:66ch}
+.fix .ic{width:1.5rem;height:1.5rem}.fix h3{font-size:1.1rem;margin-bottom:.3rem}.fix p+p{margin-top:.5rem}
 @media (max-width:56rem){
  .hero .wrap,.design,.found,.use .wrap{grid-template-columns:1fr}
  .hero-text{padding-bottom:0}.pair{max-width:24rem;margin-inline:auto}
@@ -136,15 +145,17 @@ footer .wrap>div{flex:1 1 24rem}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-repeat" viewBox="0 0 16 16"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/></symbol><symbol id="i-bar-chart-line" viewBox="0 0 16 16"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1zm1 12h2V2h-2zm-3 0V7H7v7zm-5 0v-3H2v3z"/></symbol><symbol id="i-book" viewBox="0 0 16 16"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/></symbol><symbol id="i-box-seam" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z"/></symbol><symbol id="i-card-text" viewBox="0 0 16 16"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8m0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5"/></symbol><symbol id="i-chat-dots" viewBox="0 0 16 16"><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9 9 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.4 10.4 0 0 1-.524 2.318l-.003.011a11 11 0 0 1-.244.637c-.079.186.074.394.273.362a22 22 0 0 0 .693-.125m.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6-3.004 6-7 6a8 8 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a11 11 0 0 0 .398-2"/></symbol><symbol id="i-check2-circle" viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/><path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/></symbol><symbol id="i-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></symbol><symbol id="i-collection" viewBox="0 0 16 16"><path d="M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zm1.5.5A.5.5 0 0 1 1 13V6a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5z"/></symbol><symbol id="i-eye" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/></symbol><symbol id="i-file-earmark-text" viewBox="0 0 16 16"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></symbol><symbol id="i-files" viewBox="0 0 16 16"><path d="M13 0H6a2 2 0 0 0-2 2 2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 2 2 0 0 0 2-2V2a2 2 0 0 0-2-2m0 13V4a2 2 0 0 0-2-2H5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1M3 4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol><symbol id="i-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></symbol><symbol id="i-mic" viewBox="0 0 16 16"><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/><path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/></symbol><symbol id="i-person-hearts" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.5 1.246c.832-.855 2.913.642 0 2.566-2.913-1.924-.832-3.421 0-2.566M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h10s1 0 1-1-1-4-6-4-6 3-6 4m13.5-8.09c1.387-1.425 4.855 1.07 0 4.277-4.854-3.207-1.387-5.702 0-4.276ZM15 2.165c.555-.57 1.942.428 0 1.711-1.942-1.283-.555-2.281 0-1.71Z"/></symbol><symbol id="i-robot" viewBox="0 0 16 16"><path d="M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.6 26.6 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.93.93 0 0 1-.765.935c-.845.147-2.34.346-4.235.346s-3.39-.2-4.235-.346A.93.93 0 0 1 3 9.219zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a25 25 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25 25 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135"/><path d="M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2zM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5"/></symbol></svg>
 <header class="hero">
  <div class="wrap">
   <div class="hero-text">
    <h1>I Learn Better Alone!</h1>
    <p class="lede">Swedish students sorted word cards with a robot that looked like a child or an adult. Those who played alone learned more words than those who played in pairs.</p>
    <nav class="links" aria-label="Study materials">
-    <a href="https://doi.org/10.1145/3568162.3577004">Read the paper</a>
-    <a href="https://github.com/horotat/Card-Game-21">Get the code</a>
-    <a href="https://osf.io/qusd9/">See the data</a>
+    <a href="https://doi.org/10.1145/3568162.3577004"><svg class="ic" aria-hidden="true"><use href="#i-file-earmark-text"/></svg>Read the paper</a>
+    <a href="https://ali.mk/research/publications/kamelabad2023-learn-better-alone/statistical-analysis/"><svg class="ic" aria-hidden="true"><use href="#i-bar-chart-line"/></svg>See the analysis</a>
+    <a href="https://github.com/horotat/Card-Game-21"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Get the code</a>
+    <a href="https://github.com/horotat/Card-Game-21-Statistical-Analysis"><svg class="ic" aria-hidden="true"><use href="#i-files"/></svg>Get the data</a>
    </nav>
   </div>
   <div class="pair"><img src="img/robot-child.webp" width="266" height="452" alt="The Furhat robot as a child, with freckles and a blue baseball cap"><img src="img/robot-adult.webp" width="246" height="467" alt="The Furhat robot as an adult, with a pale face and a grey fedora"></div>
@@ -172,9 +183,9 @@ footer .wrap>div{flex:1 1 24rem}
     <ol class="cards" id="cards"></ol>
     <span class="hi-m">Safest</span>
     <div class="acts">
-     <button class="btn main" id="check">Check our order</button>
-     <button class="btn" id="ask">Ask the robot</button>
-     <button class="btn" id="again" hidden>Play again</button>
+     <button class="btn main" id="check"><svg class="ic" aria-hidden="true"><use href="#i-check2-circle"/></svg>Check our order</button>
+     <button class="btn" id="ask"><svg class="ic" aria-hidden="true"><use href="#i-chat-dots"/></svg>Ask the robot</button>
+     <button class="btn" id="again" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow-repeat"/></svg>Play again</button>
     </div>
     <p class="note">This is a small copy of one deck. The robot's definitions and arguments come from the original program. As in the study, it has its own opinion and can be wrong. In the real game you talked to it.</p>
    </div>
@@ -208,10 +219,10 @@ footer .wrap>div{flex:1 1 24rem}
  <div class="wrap">
   <h2>One round of the game</h2>
   <ol class="steps">
-   <li><div class="bar">Story</div><p>The students read the next part of the story aloud.</p></li>
-   <li><div class="bar">Cards</div><p>Five words appear without pictures. The robot reads them aloud.</p></li>
-   <li class="long"><div class="bar">Discuss and sort for 3 minutes</div><p>Everyone talks about the order. Students move the cards and can ask the robot for a meaning, an example or its opinion. The robot also asks questions of its own.</p></li>
-   <li><div class="bar">Answer</div><p>The pictures and the reference order appear, with a team score.</p></li>
+   <li><div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Story</div><p>The students read the next part of the story aloud.</p></li>
+   <li><div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-collection"/></svg>Cards</div><p>Five words appear without pictures. The robot reads them aloud.</p></li>
+   <li class="long"><div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-chat-dots"/></svg>Discuss and sort for 3 minutes</div><p>Everyone talks about the order. Students move the cards and can ask the robot for a meaning, an example or its opinion. The robot also asks questions of its own.</p></li>
+   <li><div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-check2-circle"/></svg>Answer</div><p>The pictures and the reference order appear, with a team score.</p></li>
   </ol>
   <p class="after">Each student played two stories, School Trip and Alien Attack, with three decks each. The same words came back in both stories. Flowcharts of the full program are in the <a href="https://github.com/horotat/Card-Game-21#how-the-interaction-works">project's README</a>.</p>
  </div>
@@ -226,16 +237,19 @@ footer .wrap>div{flex:1 1 24rem}
      <div class="b"><span>Alone</span><div><i style="width:40%">3.60</i></div></div>
      <div class="b pairs"><span>In pairs</span><div><i style="width:28.3%">2.55</i></div></div></div>
     <div><h3>About a week later</h3>
-     <div class="b"><span>Alone</span><div><i style="width:38.7%">3.48</i></div></div>
-     <div class="b pairs"><span>In pairs</span><div><i style="width:22.8%">2.05</i></div></div></div>
+     <div class="b"><span>Alone</span><div><i style="width:46%">4.14</i></div></div>
+     <div class="b pairs"><span>In pairs</span><div><i style="width:41.7%">3.75</i></div></div></div>
    </div>
    <p class="note">Average number of new words students could produce in a fill-in-the-gap test, out of 9 hard words. The pale bars show all 9.</p>
+   <div class="fix" role="note"><svg class="ic" aria-hidden="true"><use href="#i-info-circle"/></svg><div><h3>These numbers differ from the paper</h3>
+    <p>The averages after a week are 3.48 (alone) and 2.05 (in pairs) in the published paper. There, a test that a student did not take was counted as 0 words, by mistake. This affected 24 of the 69 students. Here, only the students who took the test are counted. Over both tests, students who played alone still learned significantly more words, but the effect is smaller than in the paper. A week later, the two groups were close.</p>
+    <p><a href="https://ali.mk/research/publications/kamelabad2023-learn-better-alone/statistical-analysis/">See the corrected analysis</a></p></div></div>
   </div>
   <div class="finds">
-   <div><h3>No clear difference in recognising words</h3><p>When students only had to match words with pictures, playing alone or in pairs made no significant difference.</p></div>
-   <div><h3>No clear effect of the robot's age on learning</h3><p>We found no significant effect of the child or adult robot on word learning, or on how much students spoke.</p></div>
-   <div><h3>It did change how they saw the robot</h3><p>Only the adult robot was described as a teacher. The child robot was most often described as a classmate.</p></div>
-   <div><h3>No clear link between speaking and learning</h3><p>There was no significant link between speaking time and the number of words learned.</p></div>
+   <div><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><div><h3>No clear difference in recognising words</h3><p>When students only had to match words with pictures, playing alone or in pairs made no significant difference.</p></div></div>
+   <div><svg class="ic" aria-hidden="true"><use href="#i-robot"/></svg><div><h3>No clear effect of the robot's age on learning</h3><p>We found no significant effect of the child or adult robot on word learning, or on how much students spoke.</p></div></div>
+   <div><svg class="ic" aria-hidden="true"><use href="#i-person-hearts"/></svg><div><h3>It did change how they saw the robot</h3><p>Only the adult robot was described as a teacher. The child robot was most often described as a classmate.</p></div></div>
+   <div><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><div><h3>No clear link between speaking and learning</h3><p>There was no significant link between speaking time and the number of words learned.</p></div></div>
   </div>
  </div>
 </section>
@@ -245,10 +259,12 @@ footer .wrap>div{flex:1 1 24rem}
   <div>
    <h2>Use the materials</h2>
    <ul class="res">
-    <li><a href="https://doi.org/10.1145/3568162.3577004">Paper in the ACM Digital Library</a></li>
-    <li><a href="https://github.com/horotat/Card-Game-21">Robot program and touchscreen game</a></li>
-    <li><a href="https://github.com/horotat/Card-Game-21/tree/main/Experiment%20Materials">Stories and word tests</a></li>
-    <li><a href="https://osf.io/qusd9/">Project on OSF</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-file-earmark-text"/></svg><a href="https://doi.org/10.1145/3568162.3577004">Paper in the ACM Digital Library</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-bar-chart-line"/></svg><a href="https://ali.mk/research/publications/kamelabad2023-learn-better-alone/statistical-analysis/">Statistical analysis</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-files"/></svg><a href="https://github.com/horotat/Card-Game-21-Statistical-Analysis">Data and analysis code</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/horotat/Card-Game-21">Robot program and touchscreen game</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-card-text"/></svg><a href="https://github.com/horotat/Card-Game-21/tree/main/Experiment%20Materials">Stories and word tests</a></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-box-seam"/></svg><a href="https://osf.io/qusd9/">Project on OSF</a></li>
    </ul>
   </div>
   <div>
@@ -263,7 +279,7 @@ footer .wrap>div{flex:1 1 24rem}
   publisher = {ACM},
   doi       = {10.1145/3568162.3577004}
 }</pre>
-   <button class="btn" id="copy">Copy BibTeX</button>
+   <button class="btn" id="copy"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Copy BibTeX</span></button>
   </div>
  </div>
 </section>
@@ -332,7 +348,7 @@ $('check').onclick=()=>{done=true;render();list.classList.add('done');const s=sc
  $('check').hidden=$('ask').hidden=true;$('again').hidden=false;$('again').focus()};
 $('again').onclick=()=>{deal();say('Let\'s see the cards. Where do you want to start?');$('check').focus()};
 document.querySelectorAll('[name=who]').forEach(r=>r.onchange=()=>$('bot').src=`img/robot-${r.value}.webp`);
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bib').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('bib'));$('copy').textContent='Selected, now copy it'}setTimeout(()=>$('copy').textContent='Copy BibTeX',2500)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bib').textContent);$('copy').lastChild.textContent='Copied'}catch{getSelection().selectAllChildren($('bib'));$('copy').lastChild.textContent='Selected, now copy it'}setTimeout(()=>$('copy').lastChild.textContent='Copy BibTeX',2500)};
 deal();
 </script>
 </body>
